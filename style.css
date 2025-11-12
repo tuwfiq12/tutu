@@ -1,0 +1,103 @@
+/* -------------------- إعداد الخلفية العامة -------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%; 
+    height: 100vh;
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#background-scene {
+    width: 100%;
+    height: 100%;
+    /* خلفية خضراء باهتة مع لمسة سماء/جبال باهتة */
+    background: linear-gradient(to top, #4CAF50 0%, #8BC34A 50%, #B2DFDB 100%);
+    position: relative;
+}
+
+/* -------------------- تأثير كلمة "HEBA" -------------------- */
+#heba-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    font-size: 10vw; 
+    font-family: 'Arial Black', sans-serif;
+    color: rgba(255, 192, 203, 0.5);
+    z-index: 5; 
+    opacity: 0;
+    animation: fadeInText 3s ease-out 4s forwards;
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* -------------------- تصميم الوردة الأساسي (متجاوب) -------------------- */
+.rose {
+    position: absolute;
+    bottom: 5%; 
+    width: 5vw; 
+    height: 5vw; 
+    opacity: 0; 
+    transform-origin: bottom center; 
+    z-index: 10;
+}
+
+/* تصميم الأغصان (الساق - متجاوب) */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0.5vw; 
+    height: 30vh; 
+    background-color: #388E3C; 
+    transform: scaleY(0); 
+    transform-origin: bottom;
+}
+
+/* تصميم بتلات الوردة (الأجزاء الحمراء - متجاوب) */
+.petals {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6vw; 
+    height: 6vw; 
+    transform: translate(-50%, 0) scale(0);
+    transform-origin: center;
+    transition: transform 1.5s ease-out;
+}
+
+/* أنميشن النمو التدريجي للوردة */
+@keyframes growRose {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { opacity: 1; transform: scale(0.5) rotate(10deg); }
+    100% { transform: scale(1.2) rotate(0deg); opacity: 1; }
+}
+
+/* أنميشن انتشار الوردة عبر الشاشة (يستخدم المتغيرات من JS) */
+@keyframes spreadRose {
+    from { bottom: 5%; }
+    to { bottom: calc(50% - var(--y-offset)); left: calc(50% + var(--x-offset)); }
+}
+
+/* بتلة الوردة (متجاوب) */
+.petal {
+    position: absolute;
+    width: 2.5vw; 
+    height: 2.5vw; 
+    background: #E53935; 
+    border-radius: 50% 50% 30% 30%; 
+    box-shadow: 0 0 0.5vw rgba(229, 57, 53, 0.7); 
+}
+/* توزيع البتلات */
+.petals > .petal:nth-child(1) { transform: rotate(0deg) translate(0, -1.2vw); }
+.petals > .petal:nth-child(2) { transform: rotate(45deg) translate(0, -1.2vw); background: #C62828; }
+.petals > .petal:nth-child(3) { transform: rotate(90deg) translate(0, -1.2vw); }
+.petals > .petal:nth-child(4) { transform: rotate(135deg) translate(0, -1.2vw); background: #C62828; }
+.petals > .petal:nth-child(5) { transform: rotate(180deg) translate(0, -1.2vw); }
+.petals > .petal:nth-child(6) { transform: rotate(22deg) translate(0, -1.8vw) scale(0.8); }
+.petals > .petal:nth-child(7) { transform: rotate(112deg) translate(0, -1.8vw) scale(0.8); }
