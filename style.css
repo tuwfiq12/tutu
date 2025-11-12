@@ -1,21 +1,33 @@
-/* -------------------- إعداد الخلفية العامة -------------------- */
+/* -------------------- إعداد الخلفية الأساسي والتأثيرات العامة -------------------- */
 body, html {
     margin: 0;
     padding: 0;
-    height: 100%; 
-    height: 100vh;
+    width: 100%;
+    height: 100vh; 
     overflow: hidden; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 #background-scene {
     width: 100%;
     height: 100%;
-    /* خلفية خضراء باهتة مع لمسة سماء/جبال باهتة */
-    background: linear-gradient(to top, #4CAF50 0%, #8BC34A 50%, #B2DFDB 100%);
+    display: flex; 
+    justify-content: center;
+    align-items: center;
     position: relative;
+    /* خلفية متدرجة (جبال باهتة وخضرة عميقة) */
+    background: linear-gradient(to top, #2C5F2D 0%, #4CAF50 40%, #8BC34A 70%, #B2DFDB 100%); 
+}
+
+/* تأثير ضوء خافت (Vignette) لإضافة عمق */
+#scene-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 10vw rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* -------------------- تأثير كلمة "HEBA" -------------------- */
@@ -25,79 +37,98 @@ body, html {
     left: 50%;
     transform: translate(-50%, -50%); 
     font-size: 10vw; 
-    font-family: 'Arial Black', sans-serif;
-    color: rgba(255, 192, 203, 0.5);
+    font-family: 'Georgia', serif;
+    color: rgba(255, 192, 203, 0.55); /* وردي خافت ولكنه مرئي */
     z-index: 5; 
     opacity: 0;
-    animation: fadeInText 3s ease-out 4s forwards;
+    animation: fadeInText 4s ease-out 5s forwards; /* يظهر بعد أن تبدأ الوردات بالانتشار */
 }
 
 @keyframes fadeInText {
     to { opacity: 1; }
 }
 
-/* -------------------- تصميم الوردة الأساسي (متجاوب) -------------------- */
-.rose {
+/* -------------------- حاوية الوردات (نقطة الانطلاق المشتركة) -------------------- */
+#garden-container {
     position: absolute;
-    bottom: 5%; 
-    width: 5vw; 
-    height: 5vw; 
-    opacity: 0; 
-    transform-origin: bottom center; 
-    z-index: 10;
+    bottom: 0%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
 }
 
-/* تصميم الأغصان (الساق - متجاوب) */
+.rose {
+    position: absolute;
+    bottom: 0;
+    width: 0.5vw;
+    height: 0;
+    opacity: 1;
+    transform-origin: bottom center; 
+    z-index: 10;
+    /* سيتم تطبيق أنميشن الانتشار والالتفاف في الجافاسكريبت */
+}
+
+/* -------------------- تصميم الأغصان (الساق الطويلة) -------------------- */
 .stem {
     position: absolute;
     bottom: 0;
-    left: 50%;
-    width: 0.5vw; 
-    height: 30vh; 
-    background-color: #388E3C; 
+    left: 0;
+    width: 100%; 
+    height: 55vh; /* ساق طويلة لملء الشاشة */
+    background-color: #008000; /* أخضر نقي للساق */
+    border-radius: 50%;
+    box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.3); /* ظل خفيف للواقعية */
     transform: scaleY(0); 
     transform-origin: bottom;
 }
 
-/* تصميم بتلات الوردة (الأجزاء الحمراء - متجاوب) */
+/* -------------------- تصميم الوردة والبتلات (الجزء الأحمر) -------------------- */
 .petals {
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: 6vw; 
-    height: 6vw; 
-    transform: translate(-50%, 0) scale(0);
+    bottom: 55vh; /* توضع في أعلى الساق */
+    left: -3vw; /* لمركزتها على الساق */
+    width: 6vw;
+    height: 6vw;
+    transform: scale(0) rotate(0deg); 
     transform-origin: center;
-    transition: transform 1.5s ease-out;
+    opacity: 0;
+    transition: all 0.3s ease-out; /* حركة انتقالية بسيطة */
 }
 
-/* أنميشن النمو التدريجي للوردة */
-@keyframes growRose {
-    0% { transform: scale(0) rotate(0deg); opacity: 0; }
-    50% { opacity: 1; transform: scale(0.5) rotate(10deg); }
-    100% { transform: scale(1.2) rotate(0deg); opacity: 1; }
-}
-
-/* أنميشن انتشار الوردة عبر الشاشة (يستخدم المتغيرات من JS) */
-@keyframes spreadRose {
-    from { bottom: 5%; }
-    to { bottom: calc(50% - var(--y-offset)); left: calc(50% + var(--x-offset)); }
-}
-
-/* بتلة الوردة (متجاوب) */
+/* البتلة الأساسية */
 .petal {
     position: absolute;
-    width: 2.5vw; 
-    height: 2.5vw; 
-    background: #E53935; 
+    width: 3.5vw;
+    height: 3.5vw;
+    background: #FF0000; /* أحمر ناري */
     border-radius: 50% 50% 30% 30%; 
-    box-shadow: 0 0 0.5vw rgba(229, 57, 53, 0.7); 
+    box-shadow: 0 0 0.8vw rgba(255, 0, 0, 0.6); /* توهج مثير للانتباه */
+    border: 1px solid #8B0000; /* تحديد خفيف */
+    transition: transform 1.2s ease-out;
 }
-/* توزيع البتلات */
-.petals > .petal:nth-child(1) { transform: rotate(0deg) translate(0, -1.2vw); }
-.petals > .petal:nth-child(2) { transform: rotate(45deg) translate(0, -1.2vw); background: #C62828; }
-.petals > .petal:nth-child(3) { transform: rotate(90deg) translate(0, -1.2vw); }
-.petals > .petal:nth-child(4) { transform: rotate(135deg) translate(0, -1.2vw); background: #C62828; }
-.petals > .petal:nth-child(5) { transform: rotate(180deg) translate(0, -1.2vw); }
-.petals > .petal:nth-child(6) { transform: rotate(22deg) translate(0, -1.8vw) scale(0.8); }
-.petals > .petal:nth-child(7) { transform: rotate(112deg) translate(0, -1.8vw) scale(0.8); }
+
+/* توزيع البتلات بشكل معقد */
+.petals > .petal:nth-child(1) { transform: rotate(0deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(2) { transform: rotate(40deg) translate(0, -1.8vw) scale(0.85); background: #CC0000; }
+.petals > .petal:nth-child(3) { transform: rotate(80deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(4) { transform: rotate(120deg) translate(0, -1.8vw) scale(0.85); background: #CC0000; }
+.petals > .petal:nth-child(5) { transform: rotate(160deg) translate(0, -1.8vw); }
+.petals > .petal:nth-child(6) { transform: rotate(200deg) translate(0, -1.8vw) scale(0.85); background: #CC0000; }
+.petals > .petal:nth-child(7) { transform: rotate(240deg) translate(0, -1.8vw); }
+
+/* -------------------- تعريف الـ Keyframes للأنميشن -------------------- */
+
+/* أنميشن انتشار الوردة عبر الشاشة */
+@keyframes spreadRose {
+    from { transform: translateX(0); }
+    /* يستخدم المتغيرات من الجافاسكريبت لضمان التجاوب والانتشار عبر الشاشة */
+    to { transform: translateX(calc(var(--x-offset) - 50%)) rotate(var(--rotation)); }
+}
+
+/* أنميشن تفتح وتوهج البتلات */
+@keyframes bloom {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.1) rotate(10deg); opacity: 1; } /* تفتح سريع مع اهتزاز خفيف */
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
